@@ -35,8 +35,8 @@ export default function CtaSection() {
                   />
                 </svg>
               </button>
-              <a className="btn btn--g" href="mailto:sneh@miko.ai">
-                sneh@miko.ai
+              <a className="btn btn--g" href="mailto:ceo@miko.ai">
+                ceo@miko.ai
               </a>
             </div>
           </div>

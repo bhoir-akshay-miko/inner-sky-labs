@@ -335,6 +335,13 @@ hr.rule{height:1px;background:var(--line);border:0;margin:0}
 .lf__note{margin-top:2px;font-size:.8rem;color:var(--fg-3)}
 .lf__submit{margin-top:4px;justify-content:center;width:100%}
 
+.lf__thanks{margin-top:22px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lf__thanks[hidden]{display:none}
+.lf__thanks-icon{width:56px;height:56px;border-radius:50%;background:rgba(238,107,107,.12);
+  color:var(--coral);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.lf__thanks p{margin-top:8px}
+.lf__thanks .btn{margin-top:22px}
+
 /* ============================================================
    Chidakashi · Visualization library
    Every section is carried by a diagram, not a paragraph.

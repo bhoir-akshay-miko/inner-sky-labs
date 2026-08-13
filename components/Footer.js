@@ -43,8 +43,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a className="tl" href="mailto:sneh@miko.ai">
-                  sneh@miko.ai
+                <a className="tl" href="mailto:ceo@miko.ai">
+                  ceo@miko.ai
                 </a>
               </li>
             </ul>
