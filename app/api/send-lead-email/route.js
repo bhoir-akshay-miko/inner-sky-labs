@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
 // Enquiry notification email for the lead-capture form (see
 // components/LeadModal.js). Sends a table of the submitted fields to the
-// admin inbox via Resend. ADMIN_EMAIL is the test inbox for now — swap it
-// to the real recipient in .env.local once ready, no code change needed.
+// admin inboxes in ADMIN_EMAIL via Gmail/Workspace SMTP (no domain
+// verification needed, unlike Resend's sandbox sender).
 const FIELDS = [
   ["Name", "name"],
   ["Email", "email"],
@@ -43,33 +43,35 @@ function buildText(lead) {
 }
 
 export async function POST(request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not set — skipping enquiry email");
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_APP_PASSWORD;
+  if (!smtpUser || !smtpPass) {
+    console.error("SMTP_USER / SMTP_APP_PASSWORD is not set — skipping enquiry email");
     return NextResponse.json({ error: "Email not configured" }, { status: 503 });
   }
 
   const lead = await request.json();
-  const to = (process.env.ADMIN_EMAIL || "akshay.shadow@gmail.com")
+  const to = (process.env.ADMIN_EMAIL || smtpUser)
     .split(",")
     .map((email) => email.trim())
     .filter(Boolean);
-  const from = process.env.RESEND_FROM || "Chidakashi Leads <onboarding@resend.dev>";
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: smtpUser, pass: smtpPass },
+    });
+    await transporter.sendMail({
+      from: `Chidakashi Leads <${smtpUser}>`,
       to,
       replyTo: lead.email || undefined,
       subject: "New enquiry — " + (lead.company || lead.name || "Website lead"),
       html: buildTable(lead),
       text: buildText(lead),
     });
-    if (error) throw error;
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("Resend send failed:", err && err.name, err && err.message, err);
+    console.error("SMTP send failed:", err && err.name, err && err.message, err);
     return NextResponse.json({ error: "Send failed" }, { status: 502 });
   }
 }
