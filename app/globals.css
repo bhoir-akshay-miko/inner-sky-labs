@@ -990,7 +990,7 @@ hr.rule{height:1px;background:var(--line);border:0;margin:0}
   .flow__track{flex-direction:column;gap:8px}
   .fstage,.fstage--in,.fstage--out,.fstage--act{flex:none;grid-template-rows:auto auto}
   .fstage__b{flex-direction:row;flex-wrap:wrap}
-  .fstage__b>*{flex:1 1 30%;min-width:120px}
+  .fstage__b>*{flex:1 1 30%;min-width:90px}
   .farr{margin-top:0;transform:rotate(90deg);align-self:center;width:auto}
   .flow__loop{height:78px}
 }
@@ -1283,7 +1283,8 @@ hr.rule{height:1px;background:var(--line);border:0;margin:0}
   }
 
   .stack_grid_head__text .h4{
-    margin-top: 5px
+    margin-top: 5px;
+    width: 80%;
   }
 
   .stack_grid_head__text{
