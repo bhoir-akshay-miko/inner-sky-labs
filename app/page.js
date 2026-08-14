@@ -272,12 +272,12 @@ export default function HomePage() {
                       <span>Plans and generates</span>
                     </div>
                     <div className="fstage__b">
-                      <div className="fnode " style={{ '--sd': '3.2s' }}>
+                      <div className="fnode badge_box" style={{ '--sd': '3.2s' }}>
                         <img className="fstage_icon" src="https://cdn.shopify.com/s/files/1/0685/0383/0762/files/kriya.svg?v=1786692400" />
                         <b>Kriya</b>
                         <span>VLA policy</span>
                       </div>
-                      <div className="fnode " style={{ '--sd': '3.35s' }}>
+                      <div className="fnode badge_box" style={{ '--sd': '3.35s' }}>
                         <img className="fstage_icon" src="https://cdn.shopify.com/s/files/1/0685/0383/0762/files/prana.svg?v=1786692400" />
                         <span className="highlight_feature">World-Action Model</span>
                         <b>Prana + Karma</b>
