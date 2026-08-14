@@ -949,7 +949,7 @@ hr.rule{height:1px;background:var(--line);border:0;margin:0}
 
 .fnode{border:1px solid var(--line);border-radius:14px;padding:clamp(11px,1.3vw,16px) 12px;text-align:center;
   background:var(--bg-2);animation:stageLit 9s linear infinite;animation-play-state:var(--pp);
-  animation-delay:var(--sd,0s)}
+  animation-delay:var(--sd,0s); position:relative;}
 .fnode b{display:block;font-size:clamp(.82rem,.75rem + .3vw,.98rem);font-weight:700;letter-spacing:-.018em;line-height:1.2;}
 .fnode span{display:block;margin-top:3px;font-size:.9rem;color:var(--fg-3)}
 @keyframes stageLit{

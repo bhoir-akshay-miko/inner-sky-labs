@@ -340,9 +340,9 @@ export default function HomePage() {
                   <svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M984 0 V72 Q984 88 968 88 H32 Q16 88 16 72 V4" fill="none" stroke="currentColor" strokeOpacity=".42" strokeWidth="1.5" />
                   </svg>
-                  <svg viewBox="0 0 20 20" style={{ position: 'absolute', left: '6px', top: '-8px', width: '20px', height: '20px' }} aria-hidden="true">
+                  {/* <svg viewBox="0 0 20 20" style={{ position: 'absolute', left: '6px', top: '-8px', width: '20px', height: '20px' }} aria-hidden="true">
                     <path d="M10 3 L10 14 M6 7 L10 3 L14 7" fill="none" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  </svg> */}
                   <span className="flow__cap">Every action alters the environment</span>
                 </div>
               </div>
